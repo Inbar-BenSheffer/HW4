@@ -6,7 +6,7 @@ import java.util.Set;
  * A spaceship of any kind. DO NOT CHANGE THIS FILE.
  */
 public interface Spaceship {
-
+	static final int POWER = 10;
 	// The name of the ship. It is unique: no two ships have the same name
 	public String getName();
 

@@ -10,52 +10,24 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class CylonRaider implements Spaceship {
+public class CylonRaider extends myFightingShip {
 
+	protected static final int BASE_MAINTENANCE_COST = 3500;
+	protected static final int ENGINE_COST_MULTIPLIER = 1200;
+	protected static final int CREW_MEMBER_COST = 500;
 	public CylonRaider(String name, int commissionYear, float maximalSpeed, Set<Cylon> crewMembers,
 			List<Weapon> weapons) {
-		// TODO (Question 2): implement
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 	}
 
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
 
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
 
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
 
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
-	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		return Math.round(this.BASE_MAINTENANCE_COST + this.ENGINE_COST_MULTIPLIER*this.maximalSpeed + this.CREW_MEMBER_COST*this.crewSize());
 	}
 
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
-	}
+
 }

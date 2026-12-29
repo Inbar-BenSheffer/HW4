@@ -1,0 +1,89 @@
+package il.ac.tau.cs.software1.starfleet.model;
+
+import java.util.Objects;
+import java.util.Set;
+
+public class mySpaceship implements Spaceship {
+    protected static final int DEFAULT_POWER = 10;
+
+    protected String name;
+    protected int commissionYear;
+    protected float maximalSpeed;
+    protected Set<? extends CrewMember> crewMembers;
+    protected static int BASE_MAINTENANCE_COST = 0;
+
+    public mySpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends  CrewMember> crew)
+    {
+        this.name = name;
+        this.commissionYear = commissionYear;
+        this.maximalSpeed = maximalSpeed;
+        this.crewMembers = crew;
+    }
+
+
+    // The name of the ship. It is unique: no two ships have the same name
+	public String getName()
+    {
+        return this.name;
+    }
+
+	// The year in which the ship was commissioned, in Earth years (for example, 2371)
+	public int getCommissionYear()
+    {
+        return this.commissionYear;
+    }
+
+	// The maximal speed of the ship, between 0 and 10
+	public float getMaximalSpeed()
+    {
+        return this.maximalSpeed;
+    }
+
+	// The fire power of the ship: every ship has a built-in fire power of 10,
+	// and a battleship also has the fire power of the weapons that are installed on it
+	public int getFirePower()
+    {
+        return this.DEFAULT_POWER;
+    }
+
+	// The crew members of the ship
+	public Set<? extends CrewMember> getCrewMembers()
+    {
+        return this.crewMembers;
+    }
+
+	// The total cost of maintaining the ship for a year.
+	// It is computed in a different way for every kind of ship.
+	public int getAnnualMaintenanceCost()
+    {
+        return this.BASE_MAINTENANCE_COST;
+    }
+
+    @Override
+    public boolean equals(Object other)
+    {
+        if (other == this)
+        {
+            return true;
+        }
+
+        if (!(other instanceof mySpaceship))
+        {
+            return false;
+        }
+
+        mySpaceship otherSpaceship = (mySpaceship)other;
+        return this.name == otherSpaceship.getName();
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return Objects.hash(this.name);
+    }
+
+    protected int crewSize()
+    {
+        return this.crewMembers.size();
+    }
+}
