@@ -30,7 +30,7 @@ public class Bomber extends myBattleship {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return this.BASE_MAINTENANCE_COST + (this.weaponsCost()*((10-this.numberOfTechnicians)/10));
+		return (int)(this.BASE_MAINTENANCE_COST + (this.weaponsCost()*((10-this.numberOfTechnicians)/10.0)));
 	}
 
 	@Override

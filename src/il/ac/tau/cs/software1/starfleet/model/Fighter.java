@@ -25,7 +25,7 @@ public class Fighter extends myBattleship {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return Math.round(this.BASE_MAINTENANCE_COST + this.weaponsCost() + this.ENGINE_COST_MULTIPLIER*this.maximalSpeed);
+		return (int)Math.floor(this.BASE_MAINTENANCE_COST + this.weaponsCost() + this.ENGINE_COST_MULTIPLIER*this.maximalSpeed);
 	}
 
 }
