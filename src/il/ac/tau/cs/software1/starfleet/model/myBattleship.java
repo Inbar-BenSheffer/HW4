@@ -3,11 +3,11 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.Set;
 import java.util.List;
 
-public class myFightingShip extends mySpaceship {
+public class myBattleship extends mySpaceship {
     
     protected  List<Weapon> weapons;
 
-    public myFightingShip(String name, int commissionYear, float maximalSpeed, Set<? extends  CrewMember> crew, List<Weapon> weapons)
+    public myBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends  CrewMember> crew, List<Weapon> weapons)
     {
         super(name, commissionYear, maximalSpeed, crew);
         this.weapons = weapons;
@@ -40,8 +40,16 @@ public class myFightingShip extends mySpaceship {
 
     public int getFirePower()
     {
-        
-
         return this.DEFAULT_POWER + this.weaponsPower();
+    }
+    
+    @Override
+    public String toString()
+    {
+        String finalString = super.toString() + "\n";
+        finalString += "\tWeaponArray=" +this.getWeapon().toString();
+
+
+        return finalString;
     }
 }

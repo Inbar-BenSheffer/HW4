@@ -59,6 +59,13 @@ public class mySpaceship implements Spaceship {
         return this.BASE_MAINTENANCE_COST;
     }
 
+
+
+    protected int crewSize()
+    {
+        return this.crewMembers.size();
+    }
+
     @Override
     public boolean equals(Object other)
     {
@@ -82,8 +89,18 @@ public class mySpaceship implements Spaceship {
         return Objects.hash(this.name);
     }
 
-    protected int crewSize()
+    @Override
+    public String toString()
     {
-        return this.crewMembers.size();
+        String finalString = "";
+        finalString += this.getClass().getSimpleName() + "\n";
+        finalString += "\tName="+this.name+"\n";            finalString += "\tCommissionYear="+this.commissionYear+"\n";
+        finalString += "\tMaximalSpeed="+this.maximalSpeed+"\n";
+        finalString += "\tFirePower="+this.getFirePower()+"\n";
+        finalString += "\tCrewMembers="+this.crewSize()+"\n";
+        finalString += "\tAnnualMaintenanceCost="+this.getAnnualMaintenanceCost();
+        
+        return finalString;
     }
+
 }

@@ -11,8 +11,8 @@ public class Cylon extends myCrewMember {
 	private int modelNumber;
 
 	public Cylon(String name, int age, int yearsInService, int modelNumber) {
-		assert (modelNumber >= 1 && modelNumber <= 12);
 		super(name, age, yearsInService);
+		assert (modelNumber >= 1 && modelNumber <= 12);
 		this.modelNumber = modelNumber;
 	}
 

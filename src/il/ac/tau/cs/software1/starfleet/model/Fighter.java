@@ -10,7 +10,7 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class Fighter extends myFightingShip {
+public class Fighter extends myBattleship {
 
 	protected static final int BASE_MAINTENANCE_COST = 2500;
 	protected static final int ENGINE_COST_MULTIPLIER = 1000;

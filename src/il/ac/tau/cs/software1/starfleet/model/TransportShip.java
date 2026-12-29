@@ -42,4 +42,15 @@ public class TransportShip extends mySpaceship {
 		return this.BASE_MAINTENANCE_COST + 5*this.cargoCapacity + 3*this.passengerCapacity;
 	}
 
+	@Override
+	public String toString()
+	{
+		String finalString = super.toString() + "\n";
+		finalString += "\tCargoCapacity="+this.getCargoCapacity()+"\n";
+        finalString += "\tPassengerCapacity="+this.getPassengerCapacity();
+
+
+		return finalString;
+	}
+
 }
