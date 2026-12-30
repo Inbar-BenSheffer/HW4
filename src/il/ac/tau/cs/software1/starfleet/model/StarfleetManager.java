@@ -1,13 +1,53 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
 
 
 public class StarfleetManager {
+
+
+
+	public class ShipComparator implements Comparator<Spaceship>{
+
+		public int compare(Spaceship ship1, Spaceship ship2)
+		{
+			int firePower1 = ship1.getFirePower();
+			int firePower2 = ship2.getFirePower();
+
+			if (firePower1 < firePower2)
+			{
+				return 1;
+			}
+			if (firePower1 > firePower2)
+			{
+				return -1;
+			}
+
+			if (ship1.getCommissionYear() < ship2.getCommissionYear())
+			{
+				return 1;
+			}
+			if (ship1.getCommissionYear() > ship2.getCommissionYear())
+			{
+				return -1;
+			}
+
+
+			return (ship1.getName().compareToIgnoreCase(ship2.getName()));
+
+
+		}
+
+	}
 
 	/**
 	 * Returns a list containing string representation of all fleet ships, sorted in descending order by
@@ -15,16 +55,27 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
+		//TODO (Question 4): implement
 		return null;
+
+
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		
+
+		Map<String, Integer> shipTypes = new HashMap<>();
+		for (Spaceship ship:fleet)
+		{
+			String className =  ship.getClass().getSimpleName();
+			shipTypes.put(className, shipTypes.getOrDefault(className, 0)+1);
+		}
+
+
+		return shipTypes;
 
 	}
 
