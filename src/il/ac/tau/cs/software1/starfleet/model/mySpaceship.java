@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
+import java.util.Comparator;
 import java.util.Objects;
 import java.util.Set;
 
@@ -107,6 +108,41 @@ public class mySpaceship implements Spaceship {
     {
         return Objects.hash(this.name);
     }
+
+
+public class ShipComparator implements Comparator<mySpaceship>{
+
+		public int compare(mySpaceship ship1, mySpaceship ship2)
+		{
+			int firePower1 = ship1.getFirePower();
+			int firePower2 = ship2.getFirePower();
+
+			if (firePower1 < firePower2)
+			{
+				return 1;
+			}
+			if (firePower1 > firePower2)
+			{
+				return -1;
+			}
+
+			if (ship1.getCommissionYear() < ship2.getCommissionYear())
+			{
+				return 1;
+			}
+			if (ship1.getCommissionYear() > ship2.getCommissionYear())
+			{
+				return -1;
+			}
+
+
+			return (ship1.getName().compareToIgnoreCase(ship2.getName()));
+
+
+		}
+
+	}
+
 
     @Override
     public String toString()

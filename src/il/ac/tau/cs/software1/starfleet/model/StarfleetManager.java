@@ -6,10 +6,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import il.ac.tau.cs.software1.starfleet.model.mySpaceship.ShipComparator;
+
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.ArrayList;
 import java.util.Collections;
 
 
@@ -17,46 +19,22 @@ public class StarfleetManager {
 
 
 
-	public class ShipComparator implements Comparator<Spaceship>{
-
-		public int compare(Spaceship ship1, Spaceship ship2)
-		{
-			int firePower1 = ship1.getFirePower();
-			int firePower2 = ship2.getFirePower();
-
-			if (firePower1 < firePower2)
-			{
-				return 1;
-			}
-			if (firePower1 > firePower2)
-			{
-				return -1;
-			}
-
-			if (ship1.getCommissionYear() < ship2.getCommissionYear())
-			{
-				return 1;
-			}
-			if (ship1.getCommissionYear() > ship2.getCommissionYear())
-			{
-				return -1;
-			}
-
-
-			return (ship1.getName().compareToIgnoreCase(ship2.getName()));
-
-
-		}
-
-	}
-
+	
 	/**
 	 * Returns a list containing string representation of all fleet ships, sorted in descending order by
 	 * fire power, and then in descending order by commission year, and finally in ascending order by
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		//TODO (Question 4): implement
+		Collection<mySpaceship> copyFleet = new ArrayList<>();
+		for (Spaceship ship:fleet)
+		{
+			if (ship instanceof mySpaceship)
+			{
+				copyFleet.add((mySpaceship)ship);
+			}
+		}
+		Collections.sort(copyFleet, new ShipComparator());
 		return null;
 
 
@@ -158,7 +136,7 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
+		
 		Map<Officer, Spaceship> officerToShip = new HashMap<>();
 
 		for (Spaceship ship:fleet)
@@ -179,6 +157,9 @@ public class StarfleetManager {
 
 	}
 
+
+	
+
 	/*
 	 * Returns a List of entries representing ranks and their occurrences.
 	 * Each entry represents a pair composed of an officer rank, and the number of its occurrences among starfleet personnel.
@@ -189,5 +170,15 @@ public class StarfleetManager {
 		// TODO (Question 9): implement
 		return null;
 	}
+
+
+	// public class OfficerCompare implements Comparator<Officer>{
+
+	// 	public int compare(Officer officer1, Officer officer2)
+	// 	{
+	// 		return 0;
+	// 	}
+
+	// }
 
 }
