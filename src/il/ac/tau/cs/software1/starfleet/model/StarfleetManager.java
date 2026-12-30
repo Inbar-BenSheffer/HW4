@@ -136,6 +136,7 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
+<<<<<<< HEAD
 		
 		Map<Officer, Spaceship> officerToShip = new HashMap<>();
 
@@ -154,6 +155,10 @@ public class StarfleetManager {
 		}
 
 		return officerToShip;
+=======
+		// TODO (Question 8): implement
+		return null;
+>>>>>>> parent of 46f81aa (Finisehd Question 8)
 
 	}
 
