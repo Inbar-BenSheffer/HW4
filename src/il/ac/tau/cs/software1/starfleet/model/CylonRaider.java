@@ -30,4 +30,10 @@ public class CylonRaider extends myBattleship {
 	}
 
 
+	@Override
+	public Officer getHighestRankingOfficer()
+	{
+		return  null;
+	}
+
 }
