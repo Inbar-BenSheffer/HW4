@@ -12,6 +12,9 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
+
+
+
 /*
  * Question 10: the tests of StarfleetManager.getAverageAgeOfFleetOfficers.
  *
@@ -53,6 +56,17 @@ class AverageAgeOfOfficersTest {
     // the bug. Give it a name that says what it checks. You may add more than one test.
     @Test
     void q10_myTest() {
-        fail("Question 10: write a test that catches the bug of getAverageAgeOfFleetOfficers");
+        List<Spaceship> fleet = new ArrayList<>();
+        fleet.add(shipWithCrew("USS Lantree",
+                new Officer("Dana", 37, 9, OfficerRank.Commander),
+                new Officer("Yael", 29, 4, OfficerRank.Lieutenant),
+                new CrewWoman(60, 30, "Shir"),      // not an officer
+                new Cylon("Six", 5, 2, 6)));        // not an officer
+        fleet.add(shipWithCrew("USS Arava",
+                new Officer("Maya", 52, 30, OfficerRank.Admiral),
+                new Officer("Hila", 28, 5, OfficerRank.Lieutenant)));
+
+        // (37 + 29 + 52 + 28) / 4
+        assertEquals(36.5f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 }
