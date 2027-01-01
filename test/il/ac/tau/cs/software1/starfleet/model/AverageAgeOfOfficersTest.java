@@ -53,10 +53,6 @@ class AverageAgeOfOfficersTest {
     // the bug. Give it a name that says what it checks. You may add more than one test.
     @Test
     void q10_averageAgeOfTheOfficersCanBeAFloat() {
-<<<<<<< HEAD
-        
-=======
->>>>>>> c356c7d (Question 10 Part 1 mayyyybe?)
         List<Spaceship> fleet = new ArrayList<>();
         fleet.add(shipWithCrew("USS Lantree",
                 new Officer("Dana", 37, 9, OfficerRank.Commander),
