@@ -67,6 +67,26 @@ public class mySpaceship implements Spaceship {
         return this.crewMembers.size();
     }
 
+
+    public Officer getHighestRankingOfficer()
+    {
+        Officer maxOfficer = null;
+        for (CrewMember member: this.crewMembers)
+        {
+            if (member instanceof Officer)
+            {
+                Officer officer = (Officer)member;
+                if (maxOfficer == null || maxOfficer.getRank().compareTo(officer.getRank()) < 0)
+                {
+                    maxOfficer = officer;
+                }
+            }
+        }
+
+        
+        return maxOfficer;
+    }
+
     @Override
     public boolean equals(Object other)
     {

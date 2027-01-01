@@ -29,5 +29,9 @@ public class CylonRaider extends myBattleship {
 		return (int)Math.floor(this.BASE_MAINTENANCE_COST + this.weaponsCost() + this.ENGINE_COST_MULTIPLIER*this.maximalSpeed + this.CREW_MEMBER_COST*this.crewSize());
 	}
 
-
+	@Override
+	public Officer getHighestRankingOfficer()
+	{
+		return  null;
+	}
 }
