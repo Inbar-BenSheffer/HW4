@@ -55,12 +55,12 @@ class AverageAgeOfOfficersTest {
     void q10_averageAgeOfTheOfficersCanBeAFloat() {
         List<Spaceship> fleet = new ArrayList<>();
         fleet.add(shipWithCrew("USS Lantree",
-                new Officer("Dana", 37, 9, OfficerRank.Commander),
+                new Officer("Dana", 36, 9, OfficerRank.Commander),
                 new Officer("Yael", 29, 4, OfficerRank.Lieutenant),
                 new CrewWoman(60, 30, "Shir"),      // not an officer
                 new Cylon("Six", 5, 2, 6)));        // not an officer
 
-        // (37 + 29) / 4
-        assertEquals(16.5f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
+        // (36 + 29) / 2
+        assertEquals(32.5f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 }
