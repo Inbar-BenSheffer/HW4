@@ -10,7 +10,7 @@ public class B3 extends  A3{
     @Override
     public void foo(String s) throws B3{
 		if (s.equals(this.s)){
-			throw new B3(s);
+			throw this;
 		}
 	}
 }
