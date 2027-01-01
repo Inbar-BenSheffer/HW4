@@ -12,9 +12,6 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-
-
-
 /*
  * Question 10: the tests of StarfleetManager.getAverageAgeOfFleetOfficers.
  *
